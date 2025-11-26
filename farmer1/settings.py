@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-jyx+ta397h-v2pu+9mmcyt_@s!_90%e6%fj_oncfv_z(ngny5h
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -44,6 +44,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -81,7 +82,11 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+import dj_database_url
 
+DATABASES = {
+    'default': dj_database_url.parse('postgresql://farmer1_user:5mqtNOw9gJ8MuIbfMNnqx5v8ctjj3mvK@dpg-d4jc4f15pdvs739bcugg-a.oregon-postgres.render.com/farmer1')
+}
 
 # Password validation
 # https://docs.djangoproject.com/en/5.2/ref/settings/#auth-password-validators
@@ -122,7 +127,8 @@ STATICFILES = [
    os.path.join(BASE_DIR, 'customer/static'),
 ]
 
-
+STATIC_ROOT = BASE_DIR / "staticfiles"
+STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
