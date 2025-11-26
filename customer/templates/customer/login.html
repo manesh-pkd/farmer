@@ -1,0 +1,115 @@
+{% extends 'customer/home.html' %}
+{% block content %}  
+{% load static %}
+
+<style>
+.bg-image-one {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-image-one img {
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  opacity: 0.7;
+}
+.content-wrapper-two {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+}
+.card-one {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  padding: 2.5rem 2rem;
+  max-width: 400px;
+  width: 100%;
+}
+.form-section-two h2 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: #333;
+}
+.form-group-two {
+  margin-bottom: 1.2rem;
+}
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #444;
+  font-weight: 500;
+}
+.form-group-two input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+.form-group-two input:focus {
+  border-color: #007bff;
+  outline: none;
+}
+.btn-primary {
+  width: 100%;
+  padding: 0.7rem;
+  background: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-primary:hover {
+  background: #0056b3;
+}
+.text-danger {
+  color: #dc3545;
+  text-align: center;
+  margin-top: 1rem;
+}
+</style>
+
+<div class="bg-image-one">
+  <img src="{% static 'images/login background.webp' %}" alt="Background Image">
+</div>
+
+<!-- Login Form -->
+<div class="content-wrapper-two">
+  <div class="card-one">
+    <div class="form-section-two">
+      <h2>Login</h2>
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group-two">
+          <label for="email" class="form-label">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter email" required>
+        </div>
+        <div class="form-group-two">
+          <label for="name" class="form-label">Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter name" required>
+        </div>
+        <div class="form-group-two">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn-primary">Submit</button>
+        {% if error %}
+          <div class="text-danger mt-2">{{ error }}</div>
+        {% endif %}
+      </form>
+    </div>
+  </div>
+</div></div>
+
+{% endblock %}

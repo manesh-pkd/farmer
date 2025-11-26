@@ -1,0 +1,31 @@
+{% extends 'customer/home.html' %}
+{% block content %}  
+{% load static %}
+<div class="container my-5">
+  <h1 class="fw-bolder text-white mb-4">About the Portal</h1>
+
+  <!-- Scheme 1 -->
+  <div class="row align-items-center">
+    <!-- Text -->
+    <div class="col-md-7" style="margin-left: 1%;">
+      <h5 class="fw-bolder text-white" style="text-align: justify; line-height: 1.4; padding: 0 20px;">
+        Many government entities at the Center, State, District and Local levels are providing online services
+        that have made the life of the citizens simpler and have also increased transparency and efficiency. These
+        services are provided through multiple websites. 
+        <br><br>
+        In order to list these services in a well categorised and searchable interface, National Government Services
+        Portal (https://services.india.gov.in) has been developed under the ambit of India Portal project which is 
+        being executed by NIC. 
+        <br><br>
+        The purpose of this portal is to facilitate the listing of online services provided by various government
+        entities under one platform and ensuring standardization with respect to content architecture and classification 
+        of services.
+      </h5>
+    </div>
+    <!-- Image -->
+    <div class="col-md-4 text-center">
+      <img src="{% static 'images/banner.jpg' %}" alt=""  class="img-fluid" style="max-width: 580px; height: 350px">
+    </div>
+  </div>
+</div>
+{% endblock %}

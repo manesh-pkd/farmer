@@ -1,0 +1,295 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Government Schemes Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+      body {
+        background-color: rgb(31, 1, 1);
+        color: white;
+      }
+
+      .custom-square {
+        background-color: rgb(114, 16, 16);
+        max-width: 900px;
+        height: 80px;
+        padding: 15px;
+        margin: 20px auto;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .square-text {
+        font-weight: 700;
+        font-size: 18px;
+        font-style: italic;
+      }
+
+      .square-images {
+        display: grid;
+        grid-template-columns: repeat(2, 50px);
+        grid-gap: 10px;
+      }
+
+      .square-images img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 6px;
+      }
+
+      .detail-content {
+        max-width: 900px;
+        margin: auto;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      }
+      h2 {
+  
+         position: relative;
+         
+}
+    </style>
+  </head>
+
+  <body>
+  <div class="container-fluid">
+      <!-- NAVBAR -->
+      <!-- <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+        <div class="container-fluid">
+          
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+                  data-bs-target="#navbarTogglerDemo01" aria-controls="navbarTogglerDemo01" 
+                  aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="navbarTogglerDemo01">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold active" href="#">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" href="#">Features</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link text-white fw-bold" href="#">Schemes</a>
+              </li>
+            </ul>
+            <form class="d-flex" role="search">
+              <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+              <button class="btn btn-outline-success" type="submit">Search</button>
+            </form>
+          </div>
+        </div>
+      </nav> -->
+       <nav class="navbar navbar-expand-lg" style="background-color: transparent; height: 80px; width: 100%;">
+  <div class="container-fluid">
+    <!-- Logo -->
+   
+
+    <!-- Toggler (mobile menu) -->
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" 
+            aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar items -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+      <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:home' %}">Home</a>
+  </li>
+  <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:service' %}">Govt Schemes</a>
+  </li>
+  <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:crop' %}">Crop Details</a>
+  </li>
+  <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:signup' %}">Signup</a>
+  </li>
+  <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:logout' %}">Logout</a>
+  </li>
+  <li class="nav-item me-4">
+    <a class="nav-link fw-bold text-white" style="font-size: 25px;" href="{% url 'customer:about' %}">About</a>
+  </li>
+  
+</ul>
+
+
+      <!-- Search bar -->
+      <!-- <form class="d-flex" role="search">
+        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" style="min-width: 200px;">
+        <button class="btn btn-outline-light" type="submit">Search</button>
+      </form> -->
+    </div>
+  
+</nav>
+
+      {% block content %}
+      <!-- HEADING -->
+      <div class="text-center mt-4">
+        <h1 class="fw-bolder text-white">Government Schemes For Indian Agricultural Farmers</h1>
+      </div>
+
+      <!-- INFO SQUARE -->
+      <div class="custom-square">
+        <div class="square-text">
+          Jul 11, 2025 | 7 Mins Read
+        </div>
+        <div class="square-images">
+          <img src="{% static 'images/whatsapp.png' %}" alt="Share on WhatsApp">
+          <img src="{% static 'images/facebook.png' %}" alt="Share on Facebook">
+         
+        </div>
+      </div>
+
+      <!-- MAIN CONTENT -->
+      <div class="detail-content">
+        <img src="{% static 'images/farmer-image.jpg' %}" alt="Image 1" height="480" width="100%">
+      </div>
+
+     <div class="mt-2">
+  <h1 class="fw-bolder text-white" style="margin-left: 19%;">Introduction</h1>
+  <p></p>
+  <h5 class="fw-bolder text-white" style="margin-left: 19%;">Farming in India is not just a profession—it's a way of life for millions. To support farmers and <br> boost agricultural productivity, the Government of India has introduced several schemes aimed <br>at financial aid, insurance, modern technology, infrastructure, and overall welfare. As we step into <br> 2025, staying informed about these schemes can help farmers make the most of the available support. <br>
+
+10 Key Government Schemes for Indian farmer in 2025 <p></p> <br>Here's a look at 10 key government schemes every Indian farmer should know in 2025.</h5>
+</div>
+<p></p><br>
+<div class="row-four">
+  <h2 class="fw-bolder text-white" style="margin-left: 19%;">1. PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)</h2>
+</div>
+<div class="row-five" style="display: flex; align-items: center; margin-left: 19%;">
+  
+  <!-- Image -->
+  <img src="{% static 'images/one.webp' %}" 
+       alt="example" 
+       style="width:300px; height: 200px; margin-right:20px;">
+
+  <!-- Text Section -->
+  <div>
+    <h5 style="color: rgb(148, 144, 144); margin: 0;">Objective: To direct income support to small and marginal <br> farmers.
+<br> Benefits:</h5>
+    <h5 style="color: white; margin-top: 40px;"> 
+  * ₹6,000 per year, paid in three equal installments.
+    </h5>
+     <h5 style="color: white; margin-top: 20px;"> 
+  * Transferred directly into the farmer's bank account.
+    </h5>
+     <h5 style="color: rgb(148, 144, 144); margin-top: 20px;"> 
+  Eligibility: Farmers with up to 2 hectares of landholding.
+    </h5>
+  </div>
+
+</div>
+<p></p><br>
+<div class="row-four">
+  <h2 class="fw-bolder text-white" style="margin-left: 19%;">2. PMFBY (Pradhan Mantri Fasal Bima Yojana)</h2>
+</div>
+<div class="row-five" style="display: flex; align-items: center; margin-left: 19%;">
+  
+  <!-- Image -->
+  <img src="{% static 'images/two.webp' %}" 
+       alt="example" 
+       style="width:300px; height: 200px; margin-right:20px;">
+
+  <!-- Text Section -->
+  <div>
+    <h5 style="color: rgb(148, 144, 144); margin: 0;">Objective: To provide crop insurance against natural <br> calamities, pests, and diseases. <br>
+Benefits:</h5>
+    <h5 style="color: white; margin-top: 40px;"> 
+  * Low premium: 2% for Kharif, 1.5% for Rabi, 5% for <br> horticultural crops.
+    </h5>
+     <h5 style="color: white; margin-top: 20px;"> 
+  * Covers yield loss, prevented sowing, post-harvest losses, <br> and localized calamities.
+    </h5>
+     <h5 style="color: rgb(148, 144, 144); margin-top: 20px;"> 
+  Eligibility: Farmers with up to 2 hectares of landholding.
+    </h5>
+  </div>
+</div>
+<p></p><br>
+<div class="row-four">
+  <h2 class="fw-bolder text-white" style="margin-left: 19%;">3. Kisan Credit Card (KCC) Scheme</h2>
+</div>
+<div class="row-five" style="display: flex; align-items: center; margin-left: 19%;">
+  
+  <!-- Image -->
+  <img src="{% static 'images/three.webp' %}" 
+       alt="example" 
+       style="width:300px; height: 200px; margin-right:20px;">
+
+  <!-- Text Section -->
+  <div>
+    <h5 style="color: rgb(148, 144, 144); margin: 0;">Objective: To provide short-term credit to farmers.<br>
+Benefits:</h5>
+    <h5 style="color: white; margin-top: 40px;"> 
+  * Easy access to credit for crop production, equipment, and <br> other needs
+    </h5>
+     <h5 style="color: white; margin-top: 20px;"> 
+  * Low-interest rates and flexible repayment terms.
+    </h5>
+     <h5 style="color: white; margin-top: 20px;"> 
+  * Up to ₹3 lakh loan at 7% interest (with timely repayment <br> and interest subsidy).
+    </h5>
+    
+  </div>
+</div>
+<p></p><br>
+<div class="row-four">
+  <h2 class="fw-bolder text-white" style="margin-left: 19%;">4. PM Krishi Sinchai Yojana (PMKSY)</h2>
+</div>
+<div class="row-five" style="display: flex; align-items: center; margin-left: 19%;">
+  
+  <!-- Image -->
+  <img src="{% static 'images/four.webp' %}" 
+       alt="example" 
+       style="width:300px; height: 200px; margin-right:20px;">
+
+  <!-- Text Section -->
+  <div>
+    <h5 style="color: rgb(148, 144, 144); margin: 0;">Objective: To enhance irrigation efficiency and ensure <br> water availability. <br>
+Benefits:</h5>
+    <h5 style="color: white; margin-top: 40px;"> 
+  * Subsidies for micro-irrigation systems like drip and sprinkler.
+    </h5>
+     <h5 style="color: white; margin-top: 20px;"> 
+  * Promotes “More Crop Per Drop” by conserving water.
+    </h5>
+  </div>
+</div>
+<p></p><br>
+<div class="row-five">
+  <h2 class="fw-bolder text-white" style="margin-left: 19%;">Conclusion</h2>
+  <h5 class="fw-bolder text-white" style="margin-left: 19%;">With the right awareness and guidance, farmers can take full advantage of these government <br> initiatives to improve their income, reduce risk, and adopt modern practices. In 2025, these <br> schemes continue to be the backbone of agricultural development in India, offering everything <br> from financial support to technological upgrades. Farmers should stay connected with local <br> agricultural offices or Krishi Vigyan Kendras (KVKs) or Agricultural Science Ceters, for the latest <br> updates, eligibility criteria, and application processes.</h5>
+</div>
+<p></p><br>
+{% endblock %}
+<!-- Footer Section -->
+<footer style="background-color: #1a1b1a; padding: 20px 0; text-align: center;">
+    <p style="color: white; font-weight: bold; margin: 0; font-size: 16px;">
+        © 2025 Government Schemes for Farmers | All Rights Reserved <br>
+        Website Content Owned & Managed by Department of Agriculture & Farmers Welfare | MoA & FW | Government of India, India <br>
+        Designed and Developed by DAD/IT, Ministry of Agriculture, New Delhi, India. <br>
+        Last Updated On: 25 Aug 2025 <br>
+        Visitors: 3298697
+    </p>
+</footer>
+<p></p><br><br>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
